@@ -1,0 +1,43 @@
+
+{% extends "layout.html" %}
+
+{% block title %}CodeQuest - Learn Programming{% endblock %}
+
+{% block content %}
+
+<section class="welcome">
+
+    <h2>Welcome to CodeQuest!</h2>
+
+    <p>
+        Practice coding. Track mistakes.
+        Improve every day.
+    </p>
+
+    <a href="{{ url_for('register') }}">
+        <button>Start Learning</button>
+    </a>
+
+</section>
+
+<section class="features">
+
+    <div class="feature">
+        <h3>Predict the Output</h3>
+        <p>Test your programming knowledge.</p>
+    </div>
+
+    <div class="feature">
+        <h3>Coding Quizzes</h3>
+        <p>Challenge yourself with questions.</p>
+    </div>
+
+    <div class="feature">
+        <h3>Mistake Tracker</h3>
+        <p>Learn from your incorrect answers.</p>
+    </div>
+
+</section>
+
+{% endblock %}
+

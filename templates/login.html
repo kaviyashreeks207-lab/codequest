@@ -1,0 +1,46 @@
+
+
+{% extends "layout.html" %}
+
+{% block title %}Login - CodeQuest{% endblock %}
+
+{% block content %}
+
+<section class="form-card">
+
+    <h1>Welcome Back!</h1>
+
+    <p>Continue your programming journey.</p>
+
+    <form method="POST" action="{{ url_for('login') }}">
+
+        <label>Username</label>
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter username"
+            required
+        >
+
+        <label>Password</label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter password"
+            required
+        >
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p class="form-footer">
+        New to CodeQuest?
+        <a href="{{ url_for('register') }}">Register here</a>
+    </p>
+
+</section>
+
+{% endblock %}

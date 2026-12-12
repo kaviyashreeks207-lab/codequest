@@ -1,0 +1,55 @@
+
+{% extends "layout.html" %}
+
+{% block title %}My Mistakes | CodeQuest{% endblock %}
+
+{% block content %}
+
+<div class="question-container">
+
+    <h1>Smart Mistake Tracker</h1>
+
+    <p>Review questions you answered incorrectly and improve your skills.</p>
+
+    {% if mistakes %}
+
+        {% for mistake in mistakes %}
+
+            <div class="question-box">
+
+                <h2>{{ mistake.topic }}</h2>
+
+                <p>
+                    <strong>Language:</strong> {{ mistake.language }}
+                </p>
+
+                <p>
+                    <strong>Question:</strong>
+                    {{ mistake.question_text }}
+                </p>
+
+                <p>
+                    <strong>Your incorrect answer:</strong>
+                    {{ mistake.option_text }}
+                </p>
+
+                <a href="{{ url_for('question_detail', question_id=mistake.question_id) }}">
+                    Practise Again
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h2>Great work!</h2>
+        <p>You have no incorrect answers to review yet.</p>
+
+    {% endif %}
+
+    <a href="{{ url_for('questions') }}">Back to Questions</a>
+
+</div>
+
+{% endblock %}

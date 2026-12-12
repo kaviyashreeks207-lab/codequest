@@ -1,0 +1,37 @@
+
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1>Programming Question Bank</h1>
+<p>Choose a question and practise your programming skills.</p>
+
+<div class="question-grid">
+
+{% for q in questions %}
+
+<div class="question-card">
+
+    <h2>{{ q.topic }}</h2>
+
+    <p><strong>Language:</strong> {{ q.language }}</p>
+
+    <p><strong>Difficulty:</strong> {{ q.difficulty }}</p>
+
+    <p>{{ q.question_text }}</p>
+
+    <a href="{{ url_for('question_detail', question_id=q.id) }}">
+        View Question
+    </a>
+
+</div>
+
+{% else %}
+
+<p>No questions found in the database.</p>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

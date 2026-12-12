@@ -1,0 +1,65 @@
+
+{% extends "layout.html" %}
+
+{% block title %}My Dashboard | CodeQuest{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <div class="dashboard-header">
+        <h1>Welcome, {{ username }}!</h1>
+        <p>Track your programming practice and monitor your progress.</p>
+    </div>
+
+    <h2>Your Learning Progress</h2>
+
+    <div class="dashboard-grid">
+
+        <div class="stat-card">
+            <h3>Total Attempts</h3>
+            <h1>{{ total_attempts }}</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Correct Answers</h3>
+            <h1>{{ correct_answers }}</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Incorrect Answers</h3>
+            <h1>{{ incorrect_answers }}</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Questions Attempted</h3>
+            <h1>{{ questions_attempted }}</h1>
+        </div>
+
+    </div>
+
+    <div class="accuracy-card">
+        <h3>Your Accuracy</h3>
+        <h1>{{ accuracy }}%</h1>
+
+        <div class="progress-track">
+            <div class="progress-fill"
+                 style="width: {{ accuracy }}%;">
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-actions">
+        <a href="{{ url_for('questions') }}" class="dashboard-button">
+            Continue Practising
+        </a>
+
+        <a href="{{ url_for('mistakes') }}" class="dashboard-button secondary">
+            Review My Mistakes
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}
+

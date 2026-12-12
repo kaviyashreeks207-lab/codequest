@@ -1,0 +1,65 @@
+
+
+{% extends "layout.html" %}
+
+{% block title %}Register - CodeQuest{% endblock %}
+
+{% block content %}
+
+<section class="form-card">
+
+    <h1>Create Your Account</h1>
+
+    <p>Join CodeQuest and start improving your coding skills.</p>
+
+    <form method="POST" action="{{ url_for('register') }}">
+
+        <label>Username</label>
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter username"
+            required
+        >
+
+        <label>Email</label>
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Enter email"
+            required
+        >
+
+        <label>Password</label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="At least 8 characters"
+            minlength="8"
+            required
+        >
+
+        <label>Confirm Password</label>
+
+        <input
+            type="password"
+            name="confirmation"
+            placeholder="Confirm password"
+            required
+        >
+
+        <button type="submit">Create Account</button>
+
+    </form>
+
+    <p class="form-footer">
+        Already registered?
+        <a href="{{ url_for('login') }}">Login here</a>
+    </p>
+
+</section>
+
+{% endblock %}

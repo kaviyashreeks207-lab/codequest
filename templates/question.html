@@ -1,0 +1,80 @@
+
+{% extends "layout.html" %}
+
+{% block title %}{{ question.topic }} | CodeQuest{% endblock %}
+
+{% block content %}
+
+<div class="question-container">
+
+    <h1>{{ question.topic }}</h1>
+
+    <p><strong>Language:</strong> {{ question.language }}</p>
+    <p><strong>Difficulty:</strong> {{ question.difficulty }}</p>
+
+    <div class="question-box">
+        <h3>{{ question.question_text }}</h3>
+
+        {% if question.code_snippet %}
+            <pre><code>{{ question.code_snippet }}</code></pre>
+        {% endif %}
+    </div>
+
+    <h2>Choose your answer</h2>
+
+    <form method="POST"
+          action="{{ url_for('submit_answer', question_id=question.id) }}">
+
+        {% for option in options %}
+
+            <div class="answer-option">
+                <label>
+                    <input
+                        type="radio"
+                        name="option_id"
+                        value="{{ option.id }}"
+                        {% if selected_option_id is defined and selected_option_id == option.id %}
+                            checked
+                        {% endif %}
+                        {% if submitted is defined and submitted %}
+                            disabled
+                        {% endif %}
+                        required
+                    >
+
+                    {{ option.option_text }}
+                </label>
+            </div>
+
+        {% endfor %}
+
+        {% if not submitted|default(false) %}
+            <button type="submit">Submit Answer</button>
+        {% endif %}
+
+    </form>
+
+    {% if submitted|default(false) %}
+
+        {% if is_correct %}
+            <h2>Correct answer! Great work!</h2>
+        {% else %}
+            <h2>Not quite right. Keep practising!</h2>
+        {% endif %}
+
+        {% for option in options %}
+            {% if option.is_correct %}
+                <p><strong>Correct answer:</strong> {{ option.option_text }}</p>
+            {% endif %}
+        {% endfor %}
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('questions') }}">Back to Questions</a>
+
+</div>
+
+{% endblock %}
+
