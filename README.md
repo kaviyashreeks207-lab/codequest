@@ -48,3 +48,9 @@ It also allows users to track their learning progress and review incorrectly ans
 
 ## Purpose
 The purpose of CodeQuest is to make programming practice easier, encourage consistent learning and help students identify areas where they need improvement.
+
+## Project Demonstration Video
+
+Watch the CodeQuest demonstration video here:
+
+https://youtu.be/fILm-tf6DJo
